@@ -8,9 +8,12 @@ const dbConnection = require("./config/dbConnection");
 app.use(express.json());
 //Routes
 const userRoute = require("./route/userRoute");
-app.use(userRoute);
+app.use('/auth/',userRoute);
+const customerRoute = require("./route/customerRoute");
+app.use(customerRoute);
+
 //Listening
 dbConnection();
 app.listen(port,()=>{
-    console.log(`Server is running on ${port}`)
+    console.log(`Server is running on ${port}`);
 })

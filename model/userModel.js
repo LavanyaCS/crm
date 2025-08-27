@@ -1,64 +1,64 @@
 const mongoose = require("mongoose");
-const customerSchema = new mongoose.Schema({
-name:{
-    type:String,
-    required:true
-},
-contact_info:{
-    type:String,
-    required:true
-},
-status:{
-    type:String,
-    required:true
-}
-});
+// const customerSchema = new mongoose.Schema({
+// name:{
+//     type:String,
+//     required:true
+// },
+// contact_info: {
+//       email: { type: String },
+//       phone: { type: String }
+//     },
+//  status: { type: String, enum: ["active", "inactive"], default: "active" }
+// });
 
-const caseSchema = new mongoose.Schema({
-    customer_id:{
-        type:String,
-        required:true
-    },
-    assigned_to:{
-    type:String,
-    required:true
-},priority:{
-    
-    type:String,
-    required:true
-},
-status:{
-    
-    type:String,
-    required:true
-},
-created_at:{
-    
-    type:String,
-    required:true
-}
-})
+// const caseSchema = new mongoose.Schema({
+//     customer_id:{
+//         type:String,
+//         required:true
+//     },
+//     assigned_to:{
+//     type:String,
+//     required:true
+// },priority:{
+
+//     type:String,
+//     required:true
+// },
+// status:{
+
+//     type:String,
+//     required:true
+// },
+// created_at:{
+
+//     type:String,
+//     required:true
+// }
+// })
 const userModel = new mongoose.Schema({
-    name:{
-        type:String,
-        required:true
+    name: {
+        type: String,
+        required: true
     },
-    email:{
-        type:String,
-        required:true
+    email: {
+        type: String,
+        required: true,
+        unique: true
     },
-    password:{
-        type:String,
-        required:true
+    password: {
+        type: String,
+        required: true,
+        minLength: 6
     },
-    role:{
-        type:String,
-        required:true
+    role: {
+        type: String,
+        required: true,
+        enum: ["admin", "user", "manager"]
     },
-    customers:[customerSchema],
-    cases:[caseSchema],
-    
-}, { versionKey: false }  )
+    customers: [{ type: mongoose.Schema.Types.ObjectId, ref: "Customer" }],
+    cases: [{ type: mongoose.Schema.Types.ObjectId, ref: "Case" }]
 
-const UsersData = mongoose.model("Users",userModel);
+}, { versionKey: false })
+
+const UsersData = mongoose.model("Users", userModel);
 module.exports = UsersData;
