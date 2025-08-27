@@ -14,4 +14,22 @@ catch(err){
     res.status(500).json({message:`${err.message}`})
 }}
 
-module.exports = { getCustomerInfo }
+const getCustomerInfoById = async (req,res) => {
+try{
+    const { userId } =req.params;
+    const user = await userModel.findById(userId);
+    if(!user){
+        res.status(404).json({message:"user is not found"});
+    }
+    const  { customerId } =  req.params;
+    const customer = await user.customers.findById(customerId);
+    if(!customer){
+        res.status(404).json({message:"Customer is not found"});
+    }
+    res.status(200).json({message:"Customer Information",customerInfoById:customer})
+    }
+catch(err){
+    res.status(500).json({message:`${err.message}`})
+}}
+
+module.exports = { getCustomerInfo,getCustomerInfoById }
