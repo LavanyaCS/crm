@@ -16,15 +16,15 @@ catch(err){
 
 const getCustomerInfoById = async (req,res) => {
 try{
-    const { userId } =req.params;
+    const { userId, customerId } =req.params;
     const user = await userModel.findById(userId);
     if(!user){
-        res.status(404).json({message:"user is not found"});
+        return res.status(404).json({message:"user is not found"});
     }
-    const  { customerId } =  req.params;
-    const customer = await user.customers.findById(customerId);
+    // const  { customerId } =  req.params;
+    const customer = await user.customers.id(customerId);
     if(!customer){
-        res.status(404).json({message:"Customer is not found"});
+        return res.status(404).json({message:"Customer is not found"});
     }
     res.status(200).json({message:"Customer Information",customerInfoById:customer})
     }
