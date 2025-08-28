@@ -11,6 +11,8 @@ const userRoute = require("./route/userRoute");
 app.use('/auth/',userRoute);
 const customerRoute = require("./route/customerRoute");
 app.use(customerRoute);
+const caseRoute = require("./route/caseRoute");
+app.use(caseRoute);
 
 //Listening
 dbConnection();
