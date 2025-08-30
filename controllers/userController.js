@@ -1,4 +1,4 @@
-const userData = require("../model/userModel");
+const User = require("../models/userModel");
 const jwt = require("jsonwebtoken");
 const bcrypt = require("bcryptjs");
 
@@ -11,13 +11,13 @@ const registerUser = async(req,res) => {
             {
             return res.status(400).json({message:"All Field are required"});
         }
-        const existingEmail = await userData.findOne({email});
+        const existingEmail = await User.findOne({email});
         if(existingEmail){
             return res.status(400).json({message:"User is already registered with us"});
         } 
         const hashPassword = await bcrypt.hash(password,10);
 
-        const newUser = new userData ({
+        const newUser = new User ({
             name,email,password:hashPassword,role,
             customers: customers || [],
             cases:cases || []
@@ -33,7 +33,7 @@ const registerUser = async(req,res) => {
 const loginUser = async(req,res) => {
     const {email,password} = req.body;
     try{
-        const loggedUser = await userData.findOne({email});
+        const loggedUser = await User.findOne({email});
         if(!loggedUser){
             return res.status(404).json({message:"User Account not found "});
         }
@@ -46,7 +46,7 @@ const loginUser = async(req,res) => {
         const token = jwt.sign(
             {userId:loggedUser._id,name:loggedUser.name,password:loggedUser.password,role:loggedUser.role},
             process.env.JWT_SECRET_KEY,
-            {expiresIn: "24h"}
+            {expiresIn: process.env.JWT_EXPIRES}
         )
         res.status(200).json({message:"User Logged successfully",userInfo:loggedUser,token:token});
 
@@ -56,4 +56,19 @@ const loginUser = async(req,res) => {
     }
     
 }
-module.exports = { registerUser,loginUser,state }
+// const getUserInfo = async(req,res) => {
+//     try{
+//             const userId = req.params;
+
+//          if (req.user.userId !== userId && req.user.role !== "admin") {
+//       return res.status(403).json({ message: "Forbidden" });
+//     }
+//     const user = await User.findById(req.params.userId).populate("customers").populate("cases");
+//     res.status(200).json({message:"User Information",user:user});
+    
+//         }catch(err){
+//         res.status(500).json({message:"Server Error "});
+//         console.log(err.message)
+//     }
+// }
+module.exports = { registerUser,loginUser,state}
