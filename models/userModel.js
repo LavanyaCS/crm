@@ -1,40 +1,5 @@
 const mongoose = require("mongoose");
-// const customerSchema = new mongoose.Schema({
-// name:{
-//     type:String,
-//     required:true
-// },
-// contact_info: {
-//       email: { type: String },
-//       phone: { type: String }
-//     },
-//  status: { type: String, enum: ["active", "inactive"], default: "active" }
-// });
 
-// const caseSchema = new mongoose.Schema({
-//     customer_id:{
-//         type:String,
-//         required:true
-//     },
-//     assigned_to:{
-//     type:String,
-//     required:true
-// },priority:{
-
-//     type:String,
-//     required:true
-// },
-// status:{
-
-//     type:String,
-//     required:true
-// },
-// created_at:{
-
-//     type:String,
-//     required:true
-// }
-// })
 const userModel = new mongoose.Schema({
     name: {
         type: String,
