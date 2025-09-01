@@ -3,7 +3,7 @@ const { getCaseInfo, getCaseInfoById, createCaseInfo, updateCaseInfo, deleteCase
 const authMiddleware = require("../middlewares/authMiddleware");
 const router = express.Router();
 
-router.get("/user/:userId/case",getCaseInfo);
+router.get("/user/:userId/case/",getCaseInfo);
 router.get("/user/:userId/case/:caseId",getCaseInfoById);
 router.post("/user/:userId/case/",authMiddleware(["admin","manager"]),createCaseInfo);
 router.put("/user/:userId/case/:caseId",authMiddleware(["admin","manager"]),updateCaseInfo);
